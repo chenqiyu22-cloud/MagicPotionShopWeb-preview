@@ -6,7 +6,7 @@
  * - HTML / JS / CSS：不拦截（走浏览器默认网络策略），确保每次发版更新即时生效、永不卡旧代码。
  */
 
-const CACHE_NAME = 'oak-apothecary-assets-v1';
+const CACHE_NAME = 'oak-apothecary-assets-v2';
 
 function isCacheableStaticAsset(url) {
   return (
@@ -48,7 +48,7 @@ self.addEventListener('fetch', (event) => {
       const cached = await cache.match(req);
       if (cached) return cached;
 
-      const resp = await fetch(req);
+      const resp = await fetch(req, { cache: 'no-cache' });
       if (resp && resp.ok) {
         cache.put(req, resp.clone()).catch(() => {
           /* ignore quota errors */
