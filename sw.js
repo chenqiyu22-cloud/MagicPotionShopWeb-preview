@@ -6,7 +6,7 @@
  * - HTML / JS / CSS：不拦截（走浏览器默认网络策略），确保每次发版更新即时生效、永不卡旧代码。
  */
 
-const CACHE_NAME = 'oak-apothecary-assets-v3';
+const CACHE_NAME = 'oak-apothecary-assets-v4';
 
 function isCacheableStaticAsset(url) {
   return (
